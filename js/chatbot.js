@@ -194,7 +194,7 @@
                 state.phone = value;
                 if (!state.sent) sendLead();
                 bot('Thank you! Our team will contact you shortly.');
-                setTimeout(function () { toggleChat(false); }, 4000);
+                setTimeout(function () { window.location.href = '/thank-you'; }, 2000);
                 state.step = 'done';
                 break;
 
