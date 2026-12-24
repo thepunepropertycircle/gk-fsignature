@@ -28,11 +28,12 @@ document.addEventListener('click',function(e){
 var btn=e.target.closest('[type="submit"],button[type="submit"]');
 if(btn){var form=btn.closest('form');if(form){e.preventDefault();e.stopImmediatePropagation();sendLead(form)}}
 },true);
-document.addEventListener('DOMContentLoaded',function(){
-document.querySelectorAll('a[href*="tel:"]').forEach(function(a){a.href='tel:+91'+PHONE});
-document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){a.href='https://wa.me/91'+PHONE});
-document.querySelectorAll('form').forEach(function(form){form.action='javascript:void(0)';form.onsubmit=function(){return false}});
-});
+function fixLinks(){
+document.querySelectorAll('a[href*="tel:"]').forEach(function(a){if(a.href.indexOf(PHONE)===-1)a.href='tel:+91'+PHONE});
+document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){if(a.href.indexOf(PHONE)===-1)a.href='https://wa.me/91'+PHONE});
+document.querySelectorAll('form').forEach(function(form){if(form.action.indexOf('void')===-1){form.action='javascript:void(0)';form.onsubmit=function(){return false}}});
+}
+document.addEventListener('DOMContentLoaded',function(){fixLinks();setTimeout(fixLinks,1000);setTimeout(fixLinks,3000);setTimeout(fixLinks,6000)});
 })();
 </script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
