@@ -5,6 +5,7 @@
     window.__PROPERTY_CHATBOT_LOADED__ = true;
 
     var SHEET_URL = 'https://script.google.com/macros/s/AKfycbzpIVXtAKwrHzQBDH5XopfQowKUjQShHGQA2wGvhVJrlo6GYhT-Q3J8BZVIb5IasbDZ/exec';
+    var AVATAR = 'img/priya.webp';
 
     var state = {
         step: 'menu',
@@ -55,8 +56,8 @@
         if (!body) return null;
         var row = create('div', 'bot-msg bubble typing-row');
         var avatar = create('img');
-        avatar.src = 'img/divyapatel.gif';
-        avatar.alt = 'Advisor';
+        avatar.src = AVATAR;
+        avatar.alt = 'Priya';
         var bubble = create('div', 'typing-bubble');
         bubble.innerHTML = '<span></span><span></span><span></span>';
         row.appendChild(avatar);
@@ -80,8 +81,8 @@
 
             var row = create('div', 'bot-msg bubble');
             var avatar = create('img');
-            avatar.src = 'img/divyapatel.gif';
-            avatar.alt = 'Advisor';
+            avatar.src = AVATAR;
+            avatar.alt = 'Priya';
 
             var content = create('div');
             var bubble = create('div', 'bot-text', message);
@@ -216,22 +217,27 @@
     function startChat() {
         if (state.started) return;
         state.started = true;
-        bot('Hello! I\'m Divya Patel. How may I assist you today?', 600, function () {
-            options([
-                'Pricing & Floor Plans',
-                'Download Brochure',
-                'Get Best Quote',
-                'Site Visit',
-                'Call Back'
-            ], 'block');
+        bot('Hi, I\u2019m Priya from Homesfy \ud83d\udc4b', 400, function () {
+            bot('How can I help you today?', 400, function () {
+                options([
+                    'Pricing & Floor Plans \ud83d\udcb8\ud83d\udcb8',
+                    'Download Brochure \u2b07\ufe0f',
+                    'Get The Best Quote \ud83d\udc46',
+                    'Site Visit Or Virtual Tour \ud83d\udc8c',
+                    'Pricing on Whatsapp \u2705',
+                    'Get A Call Back \ud83d\udcde'
+                ], 'block');
+            });
         });
     }
 
     function toggleChat(open) {
         var box = document.getElementById('property-chatbot');
+        var modal = document.getElementById('chatbot-modal');
         if (!box) return;
         var shouldOpen = open === undefined ? box.classList.contains('hidden') : open;
         box.classList.toggle('hidden', !shouldOpen);
+        if (modal) modal.classList.add('hidden');
         if (shouldOpen) startChat();
     }
 
@@ -241,33 +247,66 @@
         var launcher = create('button');
         launcher.id = 'chatbot-launcher';
         launcher.type = 'button';
-        launcher.setAttribute('aria-label', 'Open property chatbot');
-        launcher.innerHTML = '<span class="launcher-ring"></span><img src="img/divyapatel.gif" alt="Chat">';
+        launcher.setAttribute('aria-label', 'Chat with us');
+        launcher.innerHTML =
+            '<img src="' + AVATAR + '" alt="Priya">' +
+            '<div class="launcher-text">' +
+                '<span class="launcher-title">Chat with us</span>' +
+                '<span class="launcher-subtitle">Expert help in minutes</span>' +
+            '</div>';
+
+        var modal = create('div');
+        modal.id = 'chatbot-modal';
+        modal.innerHTML =
+            '<button type="button" class="modal-close" aria-label="Close">&times;</button>' +
+            '<h3 class="modal-title">Hey, I\u2019m Priya !</h3>' +
+            '<p class="modal-message">How can I help you?</p>' +
+            '<button type="button" class="modal-button">Let\u2019s Chat</button>';
 
         var box = create('section', 'hidden');
         box.id = 'property-chatbot';
         box.setAttribute('aria-live', 'polite');
-        box.innerHTML = '' +
+        box.innerHTML =
             '<div class="chat-header">' +
                 '<div class="header-left">' +
-                    '<img class="agent-img" src="img/divyapatel.gif" alt="Advisor">' +
-                    '<div><div class="bot-name">Divya Patel <span class="online-dot"></span></div><div class="bot-role">Property Advisor</div></div>' +
+                    '<img class="agent-img" src="' + AVATAR + '" alt="Priya">' +
+                    '<div><div class="bot-name">Priya </div><div class="bot-role"><span class="online-dot"></span> Live property expert \u2022</div></div>' +
                 '</div>' +
                 '<button type="button" class="chat-close" aria-label="Close chat">&times;</button>' +
             '</div>' +
             '<div id="chat-body"></div>' +
-            '<div class="chat-input"><input id="chatInput" placeholder="Type here..." autocomplete="off"><button id="sendBtn" type="button">&#10148;</button></div>';
+            '<div class="chat-input"><input id="chatInput" placeholder="Write a reply.." autocomplete="off"><button id="sendBtn" type="button">&#10148;</button></div>';
 
         document.body.appendChild(launcher);
+        document.body.appendChild(modal);
         document.body.appendChild(box);
 
         var input = document.getElementById('chatInput');
-        launcher.addEventListener('click', function () { toggleChat(); });
+        launcher.addEventListener('click', function () {
+            var m = document.getElementById('chatbot-modal');
+            if (m && !m.classList.contains('hidden')) {
+                toggleChat(true);
+            } else {
+                var chatBox = document.getElementById('property-chatbot');
+                if (chatBox && !chatBox.classList.contains('hidden')) {
+                    toggleChat(false);
+                } else {
+                    if (m) m.classList.toggle('hidden');
+                }
+            }
+        });
+        modal.querySelector('.modal-button').addEventListener('click', function () { toggleChat(true); });
+        modal.querySelector('.modal-close').addEventListener('click', function () { modal.classList.add('hidden'); });
         box.querySelector('.chat-close').addEventListener('click', function () { toggleChat(false); });
         document.getElementById('sendBtn').addEventListener('click', function () { handle(input.value); });
         input.addEventListener('keydown', function (event) {
             if (event.key === 'Enter') handle(input.value);
         });
+
+        setTimeout(function () {
+            var m = document.getElementById('chatbot-modal');
+            if (m) m.classList.remove('hidden');
+        }, 2000);
     }
 
     ready(build);
