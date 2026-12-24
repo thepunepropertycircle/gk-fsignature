@@ -207,10 +207,13 @@
     function sendLead() {
         state.sent = true;
         var params = [];
+        params.push('timestamp=' + encodeURIComponent(new Date().toISOString()));
+        params.push('source=' + encodeURIComponent('GK FSignature - Chatbot'));
         params.push('Name=' + encodeURIComponent(state.name));
         params.push('Mobile=' + encodeURIComponent(state.phone));
-        params.push('source=' + encodeURIComponent('GK FSignature Clone'));
-        params.push('timestamp=' + encodeURIComponent(new Date().toISOString()));
+        params.push('CTA=Chatbot');
+        var choice = (state.service || '') + (state.config ? ' - ' + state.config : '');
+        if (choice) params.push('ChatbotChoice=' + encodeURIComponent(choice));
         new Image().src = SHEET_URL + '?' + params.join('&');
     }
 

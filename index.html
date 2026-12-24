@@ -7,19 +7,30 @@
 (function(){
 var SHEET_URL='https://script.google.com/macros/s/AKfycbzpIVXtAKwrHzQBDH5XopfQowKUjQShHGQA2wGvhVJrlo6GYhT-Q3J8BZVIb5IasbDZ/exec';
 var PHONE='9156694713';
+var lastCTA='';
+document.addEventListener('click',function(e){
+var b=e.target.closest('[class*="-cta"],.loanBtn,.requestButton');
+if(b){lastCTA=b.textContent.trim().replace(/\s+/g,' ')}
+},false);
 function sendLead(form){
 var nameEl=form.querySelector('input[type="text"]');
 var phoneEl=form.querySelector('input[type="tel"]');
 var countryEl=form.querySelector('select');
+var cbEl=form.querySelector('input[type="checkbox"]');
 var nameVal=nameEl?nameEl.value.trim():'';
 var phoneVal=phoneEl?phoneEl.value.trim():'';
 if(!nameVal&&!phoneVal)return;
+var isHero=!!form.closest('#home');
+var section=isHero?'Hero':lastCTA||'Enquiry';
+var cta=isHero?'Get Luxury Walkthrough':lastCTA||'Enquiry Form';
 var params=[];
+params.push('timestamp='+encodeURIComponent(new Date().toISOString()));
+params.push('source='+encodeURIComponent('GK FSignature - '+section));
 if(nameVal)params.push('Name='+encodeURIComponent(nameVal));
 if(phoneVal)params.push('Mobile='+encodeURIComponent(phoneVal));
 if(countryEl)params.push('Country='+encodeURIComponent(countryEl.options[countryEl.selectedIndex].text));
-params.push('source=GK+FSignature+Clone');
-params.push('timestamp='+encodeURIComponent(new Date().toISOString()));
+if(cbEl)params.push('WhatsAppOptin='+encodeURIComponent(cbEl.checked?'Yes':'No'));
+params.push('CTA='+encodeURIComponent(cta));
 new Image().src=SHEET_URL+'?'+params.join('&');
 var btn=form.querySelector('[type="submit"],button[type="submit"]');
 var origText=btn?btn.textContent:'';
