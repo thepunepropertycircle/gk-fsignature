@@ -3,6 +3,30 @@
     
 
         <meta charset="UTF-8">
+<script>
+(function(){
+var SHEET_URL='https://script.google.com/macros/s/AKfycbzpIVXtAKwrHzQBDH5XopfQowKUjQShHGQA2wGvhVJrlo6GYhT-Q3J8BZVIb5IasbDZ/exec';
+var PHONE='9156694713';
+document.addEventListener('submit',function(e){
+e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();
+var fd=new FormData(e.target);
+var params=[];
+fd.forEach(function(v,k){params.push(encodeURIComponent(k)+'='+encodeURIComponent(v))});
+params.push('source=GK+FSignature+Clone');
+params.push('timestamp='+encodeURIComponent(new Date().toISOString()));
+new Image().src=SHEET_URL+'?'+params.join('&');
+var btn=e.target.querySelector('[type="submit"]');
+if(btn){btn.textContent='Thank You!';btn.disabled=true}
+setTimeout(function(){if(btn){btn.textContent='Submit';btn.disabled=false}},3000);
+return false;
+},true);
+document.addEventListener('DOMContentLoaded',function(){
+document.querySelectorAll('a[href*="tel:"]').forEach(function(a){a.href='tel:+91'+PHONE});
+document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){a.href='https://wa.me/91'+PHONE});
+document.querySelectorAll('form').forEach(function(form){form.action='javascript:void(0)';form.onsubmit=function(){return false}});
+});
+})();
+</script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
         <meta name="author" content="Homesfy Realty Ltd (Formerly known as Craft Financial Advisors Pvt. Ltd.)">
@@ -1464,26 +1488,4 @@ border: 0;opacity: 1;cursor: pointer;overflow: hidden;}
         
 
 
-<script>
-(function(){
-var SHEET_URL='https://script.google.com/macros/s/AKfycbzpIVXtAKwrHzQBDH5XopfQowKUjQShHGQA2wGvhVJrlo6GYhT-Q3J8BZVIb5IasbDZ/exec';
-var PHONE='9156694713';
-document.querySelectorAll('a[href*="tel:"]').forEach(function(a){a.href='tel:+91'+PHONE});
-document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){a.href='https://wa.me/91'+PHONE});
-document.querySelectorAll('form').forEach(function(form){
-form.addEventListener('submit',function(e){
-e.preventDefault();
-var fd=new FormData(form);
-var params=[];
-fd.forEach(function(v,k){params.push(encodeURIComponent(k)+'='+encodeURIComponent(v))});
-params.push('source=GK+FSignature+Clone');
-params.push('timestamp='+encodeURIComponent(new Date().toISOString()));
-new Image().src=SHEET_URL+'?'+params.join('&');
-var btn=form.querySelector('[type="submit"]');
-if(btn){btn.textContent='Thank You!';btn.disabled=true}
-setTimeout(function(){if(btn){btn.textContent='Submit';btn.disabled=false}},3000);
-});
-});
-})();
-</script>
 </body></html>
