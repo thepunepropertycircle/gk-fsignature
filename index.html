@@ -7,18 +7,26 @@
 (function(){
 var SHEET_URL='https://script.google.com/macros/s/AKfycbzpIVXtAKwrHzQBDH5XopfQowKUjQShHGQA2wGvhVJrlo6GYhT-Q3J8BZVIb5IasbDZ/exec';
 var PHONE='9156694713';
-document.addEventListener('submit',function(e){
-e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();
-var fd=new FormData(e.target);
+function sendLead(form){
+var fd=new FormData(form);
 var params=[];
 fd.forEach(function(v,k){params.push(encodeURIComponent(k)+'='+encodeURIComponent(v))});
 params.push('source=GK+FSignature+Clone');
 params.push('timestamp='+encodeURIComponent(new Date().toISOString()));
 new Image().src=SHEET_URL+'?'+params.join('&');
-var btn=e.target.querySelector('[type="submit"]');
+var btn=form.querySelector('[type="submit"],button[type="submit"]');
+var origText=btn?btn.textContent:'';
 if(btn){btn.textContent='Thank You!';btn.disabled=true}
-setTimeout(function(){if(btn){btn.textContent='Submit';btn.disabled=false}},3000);
+setTimeout(function(){if(btn){btn.textContent=origText;btn.disabled=false}},3000);
+}
+document.addEventListener('submit',function(e){
+e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();
+sendLead(e.target);
 return false;
+},true);
+document.addEventListener('click',function(e){
+var btn=e.target.closest('[type="submit"],button[type="submit"]');
+if(btn){var form=btn.closest('form');if(form){e.preventDefault();e.stopImmediatePropagation();sendLead(form)}}
 },true);
 document.addEventListener('DOMContentLoaded',function(){
 document.querySelectorAll('a[href*="tel:"]').forEach(function(a){a.href='tel:+91'+PHONE});
