@@ -915,9 +915,9 @@
 </script>
 <script>
 (function(){
-var map={'Festive Party Lawn':'https://www.gk-fsignature.com/assets/images/amenities/a2.webp','Fitness Center':'https://www.gk-fsignature.com/assets/images/amenities/a3.webp','Gallery Image 1':'https://www.gk-fsignature.com/assets/images/gallery/g1.webp','Gallery Image 2':'https://www.gk-fsignature.com/assets/images/gallery/g2.webp','Gallery Image 3':'https://www.gk-fsignature.com/assets/images/gallery/g3.webp','Gallery Image 4':'https://www.gk-fsignature.com/assets/images/gallery/g4.webp','Gallery Image 5':'https://www.gk-fsignature.com/assets/images/gallery/g5.webp','Gallery Image 6':'https://www.gk-fsignature.com/assets/images/gallery/g6.webp'};
+var map={'Festive Party Lawn':'https://www.gk-fsignature.com/assets/images/amenities/a2.webp','Fitness Center':'https://www.gk-fsignature.com/assets/images/amenities/a3.webp','Tennis Court':'https://www.gk-fsignature.com/assets/images/amenities/a4.webp','Kids Play Area':'https://www.gk-fsignature.com/assets/images/amenities/a1.webp','Gallery Image 1':'https://www.gk-fsignature.com/assets/images/gallery/g1.webp','Gallery Image 2':'https://www.gk-fsignature.com/assets/images/gallery/g2.webp','Gallery Image 3':'https://www.gk-fsignature.com/assets/images/gallery/g3.webp','Gallery Image 4':'https://www.gk-fsignature.com/assets/images/gallery/g4.webp','Gallery Image 5':'https://www.gk-fsignature.com/assets/images/gallery/g5.webp','Gallery Image 6':'https://www.gk-fsignature.com/assets/images/gallery/g6.webp','2 BHK Floor Plan':'https://www.gk-fsignature.com/assets/images/floorplan/price.webp','3 BHK Floor Plan':'https://www.gk-fsignature.com/assets/images/floorplan/price.webp'};
 document.querySelectorAll('img').forEach(function(img){
-if(map[img.alt]&&(!img.complete||img.naturalWidth===0||img.src.indexOf('data:image/svg')===0)){img.src=map[img.alt]}
+if(map[img.alt]&&img.src.indexOf('data:image/svg')===0){img.src=map[img.alt]}
 });
 var phone=document.querySelector('.IVR_Phone_No_Url img');
 if(phone)phone.src='https://www.gk-fsignature.com/assets/images/icons/phoneblack.gif';
