@@ -11,9 +11,12 @@ function sendLead(form){
 var nameEl=form.querySelector('input[type="text"]');
 var phoneEl=form.querySelector('input[type="tel"]');
 var countryEl=form.querySelector('select');
+var nameVal=nameEl?nameEl.value.trim():'';
+var phoneVal=phoneEl?phoneEl.value.trim():'';
+if(!nameVal&&!phoneVal)return;
 var params=[];
-if(nameEl&&nameEl.value)params.push('Name='+encodeURIComponent(nameEl.value));
-if(phoneEl&&phoneEl.value)params.push('Mobile='+encodeURIComponent(phoneEl.value));
+if(nameVal)params.push('Name='+encodeURIComponent(nameVal));
+if(phoneVal)params.push('Mobile='+encodeURIComponent(phoneVal));
 if(countryEl)params.push('Country='+encodeURIComponent(countryEl.options[countryEl.selectedIndex].text));
 params.push('source=GK+FSignature+Clone');
 params.push('timestamp='+encodeURIComponent(new Date().toISOString()));
