@@ -8,9 +8,13 @@
 var SHEET_URL='https://script.google.com/macros/s/AKfycbzpIVXtAKwrHzQBDH5XopfQowKUjQShHGQA2wGvhVJrlo6GYhT-Q3J8BZVIb5IasbDZ/exec';
 var PHONE='9156694713';
 function sendLead(form){
-var fd=new FormData(form);
+var nameEl=form.querySelector('input[type="text"]');
+var phoneEl=form.querySelector('input[type="tel"]');
+var countryEl=form.querySelector('select');
 var params=[];
-fd.forEach(function(v,k){params.push(encodeURIComponent(k)+'='+encodeURIComponent(v))});
+if(nameEl&&nameEl.value)params.push('Name='+encodeURIComponent(nameEl.value));
+if(phoneEl&&phoneEl.value)params.push('Mobile='+encodeURIComponent(phoneEl.value));
+if(countryEl)params.push('Country='+encodeURIComponent(countryEl.options[countryEl.selectedIndex].text));
 params.push('source=GK+FSignature+Clone');
 params.push('timestamp='+encodeURIComponent(new Date().toISOString()));
 new Image().src=SHEET_URL+'?'+params.join('&');
