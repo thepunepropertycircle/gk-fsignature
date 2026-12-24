@@ -348,10 +348,7 @@
     animation: inputErrorShake .22s ease;
 }
 
-body.modal-open #chatbot-launcher,
-body.modal-open #property-chatbot {
-    display: none !important;
-}
+/* modal-open rule removed for clone compatibility */
 
 @media (max-width: 767px) {
     #chatbot-launcher {
