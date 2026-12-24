@@ -48,7 +48,7 @@ if(btn){var form=btn.closest('form');if(form){e.preventDefault();e.stopImmediate
 },true);
 function fixLinks(){
 document.querySelectorAll('a[href*="tel:"]').forEach(function(a){if(a.href.indexOf(PHONE)===-1)a.href='tel:+91'+PHONE});
-document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){if(a.href.indexOf(PHONE)===-1)a.href='https://wa.me/91'+PHONE});
+document.querySelectorAll('a[href*="wa.me"],a[href*="whatsapp"]').forEach(function(a){if(a.href.indexOf(PHONE)===-1)a.href='https://wa.me/91'+PHONE});
 document.querySelectorAll('form').forEach(function(form){if(form.action.indexOf('void')===-1){form.action='javascript:void(0)';form.onsubmit=function(){return false}}});
 }
 document.addEventListener('DOMContentLoaded',function(){fixLinks();setTimeout(fixLinks,1000);setTimeout(fixLinks,3000);setTimeout(fixLinks,6000)});
